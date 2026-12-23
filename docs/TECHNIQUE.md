@@ -2,7 +2,9 @@
 
 ## Exécution
 
-Le prototype emploie TypeScript, Canvas 2D et Web Audio. Les besoins actuels se limitent à un sol continu, quelques collisions et des formes vectorielles. Cette option rend le paquet autonome et permet de tester la physique sans charger de moteur graphique. Réévaluer Phaser ou un rendu WebGL si le profilage, les animations ou les besoins de production le justifient.
+Le jeu associe TypeScript, PixiJS 8.14.3, Canvas 2D et Web Audio. Les textures WebP, la police Cinzel et le moteur graphique sont embarqués à la compilation. Le paysage utilise WebGL quand il est disponible. La perte du contexte ou une erreur d’initialisation fait basculer le paysage sur Canvas 2D. La simulation reste indépendante du rendu.
+
+La traversée dure 7 200 pas. La transition vers Aéria se déroule de 23 à 29 secondes. Dans les modes sans limite de temps, le ciel de Solara réapparaît entre 83 et 90 secondes, puis le cycle de 120 secondes recommence. Cette transition est visuelle. Les commandes et la gravité restent identiques.
 
 | Fichier | Responsabilité | Point d’entrée |
 | --- | --- | --- |
@@ -10,7 +12,7 @@ Le prototype emploie TypeScript, Canvas 2D et Web Audio. Les besoins actuels se 
 | src/world.ts | Hauteur, dérivée, graine et placement des obstacles | World.gate |
 | src/run.ts | Simulation pure, score, événements et règles des modes | Run.step |
 | src/render.ts | Caméra, piste, voyageur et obstacles | Scene.draw |
-| src/sky.ts | Cadran céleste, reliefs, oiseaux et aqueduc | sky |
+| src/sky.ts | Panoramas, ruines, particules, transition et repli | Sky.draw |
 | src/sound.ts | Synthèse des notes et réactions aux événements | Sound.play |
 | src/main.ts | Entrées, changement d’état, cadence et sauvegarde | frame |
 | src/index.html et src/style.css | Interface, commandes et dialogues accessibles | body, dialog |
@@ -40,4 +42,4 @@ Le test de collision utilise une approximation effilée autour du rocher. Au pas
 
 Le script Node efface les annotations TypeScript et transforme les imports locaux en identifiants inscrits dans une table de modules embarqués. Les modules sont encodés en URL data. La sortie ne requiert ni CDN ni serveur. Le compilateur est délibérément simple. Il faut étendre sa résolution avant de déplacer les sources dans des sous-répertoires ou d’ajouter des bibliothèques. La vérification statique complète des types reste une tâche distincte.
 
-Le navigateur peut bloquer le stockage local, notamment en mode privé ou à l’ouverture directe. Dans ce cas la partie continue en mémoire. Les clés locales sont `aether.v1.best` en mètres, `aether.v1.audio` et `aether.v1.still` pour les préférences. Le son requiert un geste utilisateur. Aucun identifiant personnel, modèle distant ou secret n’est requis.
+Le navigateur peut bloquer le stockage local, notamment en mode privé ou à l’ouverture directe. Dans ce cas la partie continue en mémoire. Les clés locales sont `aether.v1.best` en mètres, `aether.v1.tourBest` en points, `aether.v1.audio` et `aether.v1.still` pour les préférences. Le son requiert un geste utilisateur. Aucun identifiant personnel, modèle distant ou secret n’est requis.

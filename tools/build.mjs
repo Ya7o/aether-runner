@@ -16,7 +16,16 @@ export async function buildPage() {
   }
   const css = await readFile('src/style.css', 'utf8')
   const html = await readFile('src/index.html', 'utf8')
+  const pixi = (await readFile('vendor/pixi.min.js','utf8')).split('//# sourceMappingURL=')[0]
+  const licenses = await Promise.all(['PIXI','CINZEL'].map(name=>readFile('vendor/'+name+'-LICENSE.txt','utf8')))
+  const assets = {}
+  for(const name of ['solara.webp','aeria.webp','arches.webp','cinzel.woff2']){
+    assets[name]=(await readFile('art/'+name)).toString('base64')
+  }
   return html.replace('/*STYLE*/', () => css)
+    .replace(/ASSET\(([^)]+)\)/g, (_,file)=>assets[file])
+    .replace('/*PIXI*/',()=>pixi)
+    .replace('<!--LICENSES-->',()=>'<script type="text/plain">'+licenses.join('\n')+'</script>')
     .replace('/*MODULES*/', () => JSON.stringify({ imports }))
 }
 

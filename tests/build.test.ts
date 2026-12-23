@@ -29,3 +29,11 @@ test('le HTML embarque tous ses modules et le moteur livré est exécutable',asy
     assert.equal(r.ended,'roche')
   } finally { hooks.deregister() }
 })
+
+test('la démo contient les trois peintures, la police et le moteur graphique',async()=>{
+  const page=await buildPage()
+  assert.equal(page.match(/<img [^>]+src="data:image\/webp;base64,UklGR/g)?.length,3)
+  assert.ok(page.includes('data:font/woff2;base64,d09GM'))
+  assert.ok(page.includes('8.14.3'))
+  assert.doesNotMatch(page,/ASSET\(|\/\*PIXI\*\//)
+})

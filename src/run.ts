@@ -1,9 +1,9 @@
 import { TUNE as C, TAU, clamp, angle } from './config.ts'
 import { World, type Gate } from './world.ts'
 
-export type Mode = 'voyage' | 'zen'
+export type Mode = 'voyage' | 'zen' | 'tour'
 export type Cue = 'jump' | 'spark' | 'wing' | 'touch' | 'perfect' | 'flip' | 'miss' | 'end'
-export type Reason = 'roche' | 'rotation'
+export type Reason = 'roche' | 'rotation' | 'arrivée'
 
 export class Run {
   world: World
@@ -100,7 +100,10 @@ export class Run {
     this.flow = Math.max(0, this.flow - 32)
     this.vx = C.minSpeed
     this.flash = 0.4
-    if (this.mode === 'zen') this.cue('miss')
+    if (this.mode !== 'voyage') {
+      this.cue('miss')
+      if (this.mode==='tour') this.show(reason==='roche'?'Saute juste avant les éclats':'Relâche plus tôt')
+    }
     else {
       this.ended = reason
       this.cue('end')
@@ -136,7 +139,7 @@ export class Run {
       const dx = this.x - gate.x
       if (dx < -6 || dx > 6) continue
       for (const spark of gate.sparks) {
-        if (spark.taken || Math.abs(spark.x - this.x) > 0.9) continue
+        if (this.grounded || spark.taken || Math.abs(spark.x - this.x) > 0.9) continue
         if (Math.abs(spark.y - this.y - 0.5) < 1.45) {
           spark.taken = true
           this.collected++
@@ -198,6 +201,11 @@ export class Run {
       }
     }
     if (!this.ended) this.interact()
+    if(this.mode==='tour' && this.time>=60-dt/2){
+      this.time=60
+      this.ended='arrivée'
+      this.cue('wing')
+    }
     this.fill()
   }
 }

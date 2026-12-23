@@ -1,4 +1,4 @@
-# Recette de la version 0.1.0
+# Recette de la version 0.2.0
 
 ## Contrôles automatisés
 
@@ -12,10 +12,11 @@ Le test du contrôleur emploie des doublures du DOM et du canevas. Le contrôle 
 
 | Situation | Geste | Résultat attendu |
 | --- | --- | --- |
-| Ordinateur, 1360 × 768 | Lancer Voyager, appuyer vers 48 m | Franchir le premier rocher, voir la barre dorée progresser |
+| Ordinateur, 1360 × 768 | Lancer Jouer, appuyer vers 48 m | Franchir le premier rocher, voir la barre dorée progresser |
+| Traversée | Jouer 60 secondes, même avec des chutes | Passage à Aéria vers 26 s, score final et bouton Rejouer |
 | Portrait, 390 × 844 | Toucher brièvement, puis maintenir et relâcher | Un saut, puis une rotation visible, aucun défilement de page |
 | Paysage, 844 × 390 | Ouvrir puis refermer le carnet | Texte accessible et boutons utilisables, y compris si la boîte défile |
-| Erreur | Ne rien faire en Voyage | Collision à environ 53 m et relance immédiate possible |
+| Erreur | Ne rien faire en Défi | Collision à environ 53 m et relance immédiate possible |
 | Reprise | Appuyer sur P au milieu d’un saut, attendre, reprendre | Position figée pendant la pause, réception cohérente |
 | Zen | Laisser passer trois rochers sans intervenir | La traversée continue et le record reste inchangé |
 | Son | Activer le haut-parleur puis changer d’onglet | Son après le geste, pause en arrière-plan, reprise volontaire |

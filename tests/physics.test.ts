@@ -135,3 +135,27 @@ test('32 graines × 5 anticipations × 80 obstacles sans collision',()=>{
   }
   assert.equal(total,12800)
 })
+
+test('la traversée dure exactement 60 secondes de simulation, chutes comprises',()=>{
+  const r=new Run('tour',728194)
+  for(let i=0;i<7199;i++)r.step()
+  assert.equal(r.ended,null)
+  assert.ok(r.misses>5)
+  assert.equal(r.collected,0)
+  r.step()
+  assert.equal(r.ended,'arrivée')
+  const x=r.x
+  r.step()
+  assert.equal(r.time,60)
+  assert.equal(r.x,x)
+})
+
+test('un saut à 48 m permet de ramasser les éclats du premier obstacle',()=>{
+  const r=new Run('tour',728194)
+  while(r.x<48)r.step()
+  r.press()
+  r.release()
+  while(r.x<65)r.step()
+  assert.ok(r.collected>=2)
+  assert.equal(r.misses,0)
+})

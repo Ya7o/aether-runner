@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#382349">
-  <title>Aether · Solara</title>
+  <meta name="theme-color" content="#062a32">
+  <title>Aether · La traversée</title>
   <style>/*STYLE*/</style>
   <script type="importmap">/*MODULES*/</script>
 </head>
 <body data-state="home">
-  <canvas aria-label="Les dunes de Solara. Touchez pour sauter ou utilisez la touche Espace." id="land"></canvas>
+  <!--LICENSES-->
+  <img hidden id="day" alt="" src="data:image/webp;base64,ASSET(solara.webp)">
+  <img hidden id="night" alt="" src="data:image/webp;base64,ASSET(aeria.webp)">
+  <img hidden id="arches" alt="" src="data:image/webp;base64,ASSET(arches.webp)">
+  <script>/*PIXI*/</script>
+  <canvas aria-label="Les crêtes de Solara. Touchez pour sauter ou utilisez la touche Espace." id="land"></canvas>
   <div class="shade"></div>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
     <symbol id="sun" viewBox="0 0 36 36">
@@ -28,10 +33,10 @@
     <symbol id="diamond" viewBox="0 0 24 24"><path d="m12 2 7 10-7 10-7-10z"/><path d="m12 6 3.5 6-3.5 6-3.5-6z" fill="currentColor"/></symbol>
   </svg>
   <header>
-    <div id="brand"><svg><use href="#sun"/></svg>Solara <b>·</b> I</div>
+    <div id="brand"><svg><use href="#sun"/></svg>Solara</div>
     <div id="stats" hidden>
       <span id="meters"></span>
-      <span id="score"></span>
+      <span id="score"></span><span id="timer" hidden></span>
       <div id="track"><div id="charge"></div></div>
       <span id="chain"></span>
     </div>
@@ -44,14 +49,15 @@
   <main id="intro">
     <div id="crest"><i></i><svg><use href="#diamond"/></svg><i></i></div>
     <h1>AETHER</h1>
-    <p class="subtitle">Au-delà de l’horizon</p>
+    <p class="subtitle">La traversée</p>
     <div class="actions">
-      <button class="primary" id="start"><svg><use href="#play"/></svg>Voyager</button>
-      <button id="zen"><svg><use href="#wave"/></svg>Mode zen</button>
+      <button class="primary" id="tour"><svg><use href="#play"/></svg>Jouer <small>60 s</small></button>
+      <button id="start"><svg><use href="#diamond"/></svg>Défi</button>
+      <button id="zen"><svg><use href="#wave"/></svg>Zen</button>
     </div>
   </main>
   <footer>
-    <div class="hint"><span id="instruction">Espace ou clic</span> pour sauter <b>·</b> Maintenir pour tourner</div>
+    <div class="hint"><span id="instruction">Espace ou clic</span> pour sauter <b>·</b> Maintiens pour tourner</div>
     <div id="record"><svg><use href="#diamond"/></svg><span></span></div>
   </footer>
   <div id="toast" hidden></div>
@@ -59,10 +65,12 @@
     <div class="eyebrow" id="category">Solara</div>
     <h2 id="heading"></h2>
     <div id="help" hidden>
+      <p><strong>La traversée</strong> — Rejoins Aéria en 60 secondes. Attrape les éclats dorés pour marquer des points. Une chute ralentit ta course.</p>
+      <p><strong>Défi</strong> — Tiens le plus longtemps possible. Une chute met fin à la partie.</p>
       <p><strong>Sauter</strong> — Touche l’écran, clique ou presse Espace. Saute juste avant la première lueur de chaque arc pour passer les rochers.</p>
       <p><strong>Tourner</strong> — Maintiens pendant le saut. Relâche quand les pieds reviennent sous la tête. Une réception précise accélère la glisse.</p>
       <p><strong>S’envoler</strong> — Les éclats et les bonnes réceptions remplissent la barre d’or. Pleine, elle amplifie le prochain saut.</p>
-      <p><strong>Mode zen</strong> — Voyage sans défaite ni score. Dans les deux modes, P ou Échap met en pause et M règle le son.</p>
+      <p><strong>Mode zen</strong> — Voyage sans défaite ni score. Dans tous les modes, P ou Échap met en pause et M règle le son.</p>
       <label><input id="reduce" type="checkbox"> Réduire les mouvements du décor</label>
     </div>
     <div id="summary" hidden>
