@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#382349">
+  <title>Aether · Solara</title>
+  <style>/*STYLE*/</style>
+  <script type="importmap">/*MODULES*/</script>
+</head>
+<body data-state="home">
+  <canvas aria-label="Les dunes de Solara. Touchez pour sauter ou utilisez la touche Espace." id="land"></canvas>
+  <div class="shade"></div>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sun" viewBox="0 0 36 36">
+      <g fill="none" stroke="currentColor" stroke-width="1.25">
+        <circle cx="18" cy="18" r="13"/><path d="M18 0v9m0 18v9M0 18h9m18 0h9M6 6l4 4m16 16 4 4M6 30l4-4M26 10l4-4"/>
+        <path d="m18 6 4 12-4 12-4-12Z" fill="currentColor"/>
+      </g>
+    </symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M2 13h17a2.5 2.5 0 1 0-2.5-2.5M5 17h8a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.2" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="diamond" viewBox="0 0 24 24"><path d="m12 2 7 10-7 10-7-10z"/><path d="m12 6 3.5 6-3.5 6-3.5-6z" fill="currentColor"/></symbol>
+  </svg>
+  <header>
+    <div id="brand"><svg><use href="#sun"/></svg>Solara <b>·</b> I</div>
+    <div id="stats" hidden>
+      <span id="meters"></span>
+      <span id="score"></span>
+      <div id="track"><div id="charge"></div></div>
+      <span id="chain"></span>
+    </div>
+    <nav>
+      <button id="audio" aria-label="Activer le son" title="Activer le son"><svg><use href="#muted"/></svg></button>
+      <button id="guide" title="Carnet de voyage" aria-label="Carnet de voyage"><svg><use href="#book"/></svg></button>
+      <button id="stop" hidden title="Pause (P)" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+    </nav>
+  </header>
+  <main id="intro">
+    <div id="crest"><i></i><svg><use href="#diamond"/></svg><i></i></div>
+    <h1>AETHER</h1>
+    <p class="subtitle">Au-delà de l’horizon</p>
+    <div class="actions">
+      <button class="primary" id="start"><svg><use href="#play"/></svg>Voyager</button>
+      <button id="zen"><svg><use href="#wave"/></svg>Mode zen</button>
+    </div>
+  </main>
+  <footer>
+    <div class="hint"><span id="instruction">Espace ou clic</span> pour sauter <b>·</b> Maintenir pour tourner</div>
+    <div id="record"><svg><use href="#diamond"/></svg><span></span></div>
+  </footer>
+  <div id="toast" hidden></div>
+  <dialog id="panel" aria-labelledby="heading">
+    <div class="eyebrow" id="category">Solara</div>
+    <h2 id="heading"></h2>
+    <div id="help" hidden>
+      <p><strong>Sauter</strong> — Touche l’écran, clique ou presse Espace. Saute juste avant la première lueur de chaque arc pour passer les rochers.</p>
+      <p><strong>Tourner</strong> — Maintiens pendant le saut. Relâche quand les pieds reviennent sous la tête. Une réception précise accélère la glisse.</p>
+      <p><strong>S’envoler</strong> — Les éclats et les bonnes réceptions remplissent la barre d’or. Pleine, elle amplifie le prochain saut.</p>
+      <p><strong>Mode zen</strong> — Voyage sans défaite ni score. Dans les deux modes, P ou Échap met en pause et M règle le son.</p>
+      <label><input id="reduce" type="checkbox"> Réduire les mouvements du décor</label>
+    </div>
+    <div id="summary" hidden>
+      <p id="reason"></p>
+      <div class="numbers">
+        <div><strong id="total"></strong>mètres</div><div><strong id="points"></strong>points</div><div><strong id="crystals"></strong>éclats</div>
+      </div>
+    </div>
+    <p id="seed"></p>
+    <div class="actions">
+      <button class="primary" id="resume"><svg><use href="#play"/></svg><span>Reprendre</span></button>
+      <button id="back">Accueil</button>
+    </div>
+  </dialog>
+  <script type="module">import 'aether/main.ts'</script>
+</body>
+</html>
